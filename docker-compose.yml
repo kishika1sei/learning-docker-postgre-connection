@@ -1,0 +1,30 @@
+# Use postgres/example user/password credentials
+
+services:
+
+  db:
+    build:
+      context: .
+      dockerfile: Dockerfile.db
+    image: my-postgres:local
+    container_name: mypgdb
+    restart: unless-stopped
+    # set shared memory limit when using docker compose
+    shm_size: 128mb
+    # or set shared memory limit when deploy via swarm stack
+    volumes:
+      - ./data:/var/lib/postgresql/data
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    env_file: .env
+    ports:
+      - "55432:5432"
+
+  adminer:
+    build:
+      context: .
+      dockerfile: Dockerfile.adminer
+    image: my-adminer:local
+    container_name: myadminer
+    restart: unless-stopped
+    ports:
+      - 8081:8080

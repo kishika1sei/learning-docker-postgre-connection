@@ -1,0 +1,20 @@
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>ユーザ一覧 / 登録</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 24px auto; }
+    form { display: grid; gap: 8px; grid-template-columns: 1fr 1fr auto; align-items: end; }
+    input[type="text"], input[type="email"] { padding: 8px; }
+    button { padding: 8px 12px; }
+    .flash { padding: 8px; margin: 8px 0; border-radius: 6px; }
+    .flash.error { background: #fee; color: #900; }
+    .flash.success { background: #efe; color: #060; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+    th, td { padding: 8px; border-bottom: 1px solid #ddd; text-align: left; }
+  </style>
+</head>
+<body>
+    {% block content %}
+    {% endblock %}
+</body>

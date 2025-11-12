@@ -1,0 +1,6 @@
+exception_test.py
+.venv
+__pycache__
+.env
+data
+initdb

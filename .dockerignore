@@ -1,0 +1,7 @@
+# .dockerignore
+.git
+node_modules
+data
+*.log
+tmp
+.DS_Store
